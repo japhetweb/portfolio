@@ -1,3 +1,101 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Offset anchor jumps so the fixed navbar doesn't cover section headings. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white text-ink-700 dark:bg-ink-950 dark:text-ink-300;
+  }
+
+  /* Visible focus for keyboard users, suppressed for mouse clicks. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-white dark:ring-offset-ink-950;
+  }
+
+  ::selection {
+    @apply bg-accent-500/25;
+  }
+
+  /* Respect the OS "reduce motion" setting: kill transforms and loops,
+     keep opacity so nothing ends up permanently invisible. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12;
+  }
+
+  .heading-display {
+    @apply font-display font-bold tracking-tight text-ink-950 dark:text-white;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-600 dark:text-accent-400;
+  }
+
+  /* Surface used by every card so elevation stays consistent. */
+  .surface {
+    @apply rounded-2xl border border-ink-200/80 bg-white shadow-card dark:border-ink-800 dark:bg-ink-900/60;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink-200 bg-ink-50 px-2.5 py-1 text-xs font-medium text-ink-600 dark:border-ink-700/70 dark:bg-ink-800/70 dark:text-ink-300;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink-950 text-white hover:bg-ink-800 dark:bg-white dark:text-ink-950 dark:hover:bg-ink-200;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white/60 text-ink-700 hover:border-ink-300 hover:bg-white dark:border-ink-700 dark:bg-ink-900/60 dark:text-ink-200 dark:hover:border-ink-600 dark:hover:bg-ink-800;
+  }
+
+  .field {
+    @apply block w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder-ink-400 transition-colors duration-200 focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 dark:border-ink-700 dark:bg-ink-900/70 dark:text-white dark:placeholder-ink-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-600 via-violet-500 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Dotted backdrop used behind the hero. */
+  .bg-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(113 113 122 / 0.22) 1px,
+      transparent 0
+    );
+    background-size: 28px 28px;
+  }
+}
